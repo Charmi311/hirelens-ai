@@ -113,7 +113,11 @@ async def rotate_refresh_token(db: AsyncSession, raw_refresh_token: str) -> Toke
     try:
         payload = decode_token(raw_refresh_token, expected_type="refresh")
     except TokenError as exc:
-        raise AppError(str(exc), status_code=status.HTTP_401_UNAUTHORIZED, code="invalid_refresh_token") from exc
+        raise AppError(
+            str(exc),
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            code="invalid_refresh_token",
+        ) from exc
 
     user_id = uuid.UUID(payload["sub"])
     jti = payload["jti"]

@@ -108,3 +108,33 @@ async def test_refresh_rotation_reuse_detection_and_logout_revocation(client: As
         json={"refresh_token": session_tokens["refresh_token"]},
     )
     assert refresh_after_logout.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_logout_without_body_and_unauthorized_me_rejected(client: AsyncClient) -> None:
+    unauth = await client.get("/api/v1/auth/me")
+    assert unauth.status_code == 401
+
+    invalid_payload = await client.post(
+        "/api/v1/auth/register",
+        json={"email": "not-an-email", "password": "short", "full_name": "A"},
+    )
+    assert invalid_payload.status_code == 422
+
+    reg = await client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": "nobodylogout@dau.ac.in",
+            "password": "Password@2026",
+            "full_name": "Logout Test",
+        },
+    )
+    assert reg.status_code == 201
+    access_token = reg.json()["access_token"]
+    headers = {"Authorization": f"Bearer {access_token}"}
+
+    logout_res = await client.post("/api/v1/auth/logout", headers=headers)
+    assert logout_res.status_code == 200
+
+    me_after = await client.get("/api/v1/auth/me", headers=headers)
+    assert me_after.status_code == 401

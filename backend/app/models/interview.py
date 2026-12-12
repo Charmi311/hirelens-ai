@@ -27,7 +27,9 @@ class Interview(Base):
     interview_type: Mapped[str] = mapped_column(String(40), nullable=False)
     status: Mapped[str] = mapped_column(String(32), default="in_progress", nullable=False)
     overall_score: Mapped[float | None] = mapped_column(Float, nullable=True)
-    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    started_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
@@ -36,7 +38,10 @@ class InterviewQuestion(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     interview_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid(as_uuid=True), ForeignKey("interviews.id", ondelete="CASCADE"), index=True, nullable=False
+        Uuid(as_uuid=True),
+        ForeignKey("interviews.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
     )
     question_order: Mapped[int] = mapped_column(Integer, nullable=False)
     question_text: Mapped[str] = mapped_column(Text, nullable=False)
@@ -50,11 +55,16 @@ class InterviewAnswer(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     question_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid(as_uuid=True), ForeignKey("interview_questions.id", ondelete="CASCADE"), unique=True, nullable=False
+        Uuid(as_uuid=True),
+        ForeignKey("interview_questions.id", ondelete="CASCADE"),
+        unique=True,
+        nullable=False,
     )
     answer_text: Mapped[str] = mapped_column(Text, nullable=False)
     time_spent_seconds: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
-    submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    submitted_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
 
 
 class InterviewEvaluation(Base):
@@ -62,7 +72,10 @@ class InterviewEvaluation(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     answer_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid(as_uuid=True), ForeignKey("interview_answers.id", ondelete="CASCADE"), unique=True, nullable=False
+        Uuid(as_uuid=True),
+        ForeignKey("interview_answers.id", ondelete="CASCADE"),
+        unique=True,
+        nullable=False,
     )
     technical_score: Mapped[float] = mapped_column(Float, nullable=False)
     clarity_score: Mapped[float] = mapped_column(Float, nullable=False)
@@ -70,4 +83,6 @@ class InterviewEvaluation(Base):
     feedback: Mapped[str] = mapped_column(Text, nullable=False)
     improvement_points: Mapped[list] = mapped_column(JSONType, default=list, nullable=False)
     data_source: Mapped[str] = mapped_column(String(20), default="demo", nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )

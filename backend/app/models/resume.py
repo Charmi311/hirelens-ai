@@ -37,7 +37,9 @@ class Resume(Base):
     file_size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
     extracted_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     content_hash: Mapped[str | None] = mapped_column(String(64), index=True, nullable=True)
-    uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    uploaded_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
 
     analyses: Mapped[list["ResumeAnalysis"]] = relationship(
         back_populates="resume", cascade="all, delete-orphan"
@@ -59,6 +61,8 @@ class ResumeAnalysis(Base):
     generated_summary: Mapped[str | None] = mapped_column(Text, nullable=True)
     predicted_role: Mapped[str | None] = mapped_column(String(120), nullable=True)
     data_source: Mapped[str] = mapped_column(String(20), default="demo", nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
 
     resume: Mapped["Resume"] = relationship(back_populates="analyses")

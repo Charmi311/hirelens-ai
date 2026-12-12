@@ -34,7 +34,9 @@ class LearningRoadmap(Base):
     readiness_percentage: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     gap_summary: Mapped[dict] = mapped_column(JSONType, default=dict, nullable=False)
     status: Mapped[str] = mapped_column(String(32), default="active", nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False
     )
@@ -45,7 +47,10 @@ class LearningResource(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     roadmap_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid(as_uuid=True), ForeignKey("learning_roadmaps.id", ondelete="CASCADE"), index=True, nullable=False
+        Uuid(as_uuid=True),
+        ForeignKey("learning_roadmaps.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
     )
     skill_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("skills.id", ondelete="RESTRICT"), index=True, nullable=False
@@ -79,7 +84,10 @@ class CodeSubmission(Base):
         Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False
     )
     question_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid(as_uuid=True), ForeignKey("dsa_questions.id", ondelete="CASCADE"), index=True, nullable=False
+        Uuid(as_uuid=True),
+        ForeignKey("dsa_questions.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
     )
     language: Mapped[str] = mapped_column(String(40), nullable=False)
     source_code: Mapped[str] = mapped_column(Text, nullable=False)
@@ -89,7 +97,9 @@ class CodeSubmission(Base):
     runtime_ms: Mapped[float | None] = mapped_column(Float, nullable=True)
     execution_provider: Mapped[str] = mapped_column(String(40), default="judge0", nullable=False)
     data_source: Mapped[str] = mapped_column(String(20), default="demo", nullable=False)
-    submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    submitted_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
 
 
 class UserProgress(Base):

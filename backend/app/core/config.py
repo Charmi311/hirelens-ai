@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -26,8 +26,12 @@ class Settings(BaseSettings):
     POSTGRES_DB: str = "hirelens_db"
     POSTGRES_USER: str = "hirelens_user"
     POSTGRES_PASSWORD: str = "change_me_strong_password"
-    DATABASE_URL: str = "postgresql+asyncpg://hirelens_user:change_me_strong_password@localhost:5432/hirelens_db"
-    SYNC_DATABASE_URL: str = "postgresql+psycopg://hirelens_user:change_me_strong_password@localhost:5432/hirelens_db"
+    DATABASE_URL: str = (
+        "postgresql+asyncpg://hirelens_user:change_me_strong_password@localhost:5432/hirelens_db"
+    )
+    SYNC_DATABASE_URL: str = (
+        "postgresql+psycopg://hirelens_user:change_me_strong_password@localhost:5432/hirelens_db"
+    )
 
     # Security / JWT
     JWT_SECRET_KEY: str = "dev-only-change-this-secret-key-before-production-32bytes"
@@ -62,6 +66,19 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
         return value
+
+    @model_validator(mode="after")
+    def validate_production_secrets(self) -> "Settings":
+        if self.APP_ENV == "production":
+            if (
+                len(self.JWT_SECRET_KEY) < 32
+                or "dev-only" in self.JWT_SECRET_KEY
+                or "replace_with" in self.JWT_SECRET_KEY
+            ):
+                raise ValueError("JWT_SECRET_KEY must be a strong 32+ char secret in production.")
+            if self.POSTGRES_PASSWORD == "change_me_strong_password":
+                raise ValueError("POSTGRES_PASSWORD must not use the placeholder in production.")
+        return self
 
 
 @lru_cache

@@ -33,8 +33,12 @@ async def health_check(db: AsyncSession = Depends(get_db)) -> HealthResponse:
             bool(settings.ADZUNA_APP_ID and settings.ADZUNA_APP_KEY),
             settings.EXTERNAL_MODE,
         ),
-        "judge0": _resolve_integration_mode(bool(settings.JUDGE0_API_KEY), settings.EXTERNAL_MODE),
-        "youtube": _resolve_integration_mode(bool(settings.YOUTUBE_API_KEY), settings.EXTERNAL_MODE),
+        "judge0": _resolve_integration_mode(
+            bool(settings.JUDGE0_API_KEY), settings.EXTERNAL_MODE
+        ),
+        "youtube": _resolve_integration_mode(
+            bool(settings.YOUTUBE_API_KEY), settings.EXTERNAL_MODE
+        ),
     }
 
     return HealthResponse(

@@ -26,7 +26,9 @@ class Skill(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String(100), unique=True, nullable=False)
-    normalized_name: Mapped[str] = mapped_column(String(100), unique=True, index=True, nullable=False)
+    normalized_name: Mapped[str] = mapped_column(
+        String(100), unique=True, index=True, nullable=False
+    )
     category: Mapped[str] = mapped_column(String(60), default="technical", nullable=False)
 
 
@@ -41,10 +43,14 @@ class UserSkill(Base):
     skill_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("skills.id", ondelete="RESTRICT"), index=True, nullable=False
     )
-    proficiency_level: Mapped[str] = mapped_column(String(32), default="intermediate", nullable=False)
+    proficiency_level: Mapped[str] = mapped_column(
+        String(32), default="intermediate", nullable=False
+    )
     source: Mapped[str] = mapped_column(String(32), default="manual", nullable=False)
     confidence_score: Mapped[float] = mapped_column(Float, default=1.0, nullable=False)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
 
 
 class Job(Base):
@@ -59,7 +65,9 @@ class Job(Base):
     role_category: Mapped[str | None] = mapped_column(String(100), nullable=True)
     source_type: Mapped[str] = mapped_column(String(40), default="custom", nullable=False)
     data_source: Mapped[str] = mapped_column(String(20), default="demo", nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
 
 
 class JobRequirement(Base):
@@ -96,4 +104,6 @@ class JobMatch(Base):
     matched_skills: Mapped[list] = mapped_column(JSONType, default=list, nullable=False)
     missing_skills: Mapped[list] = mapped_column(JSONType, default=list, nullable=False)
     explanation: Mapped[str | None] = mapped_column(Text, nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
