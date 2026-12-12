@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --hl-bg: #f9fafb;
+    --hl-surface: #ffffff;
+    --hl-border: #e5e7eb;
+    --hl-text: #111827;
+    --hl-text-muted: #6b7280;
+    --hl-accent: #4f46e5;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background-color: var(--hl-bg);
+    color: var(--hl-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
