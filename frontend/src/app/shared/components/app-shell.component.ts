@@ -2,31 +2,43 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import {
-  Briefcase,
-  Code2,
-  FileText,
-  Layers,
-  LayoutDashboard,
-  LogOut,
-  LucideAngularModule,
-  Menu,
-  Mic,
-  User,
-  X,
-} from 'lucide-angular';
+  LucideBriefcase,
+  LucideCodeXml,
+  LucideDynamicIcon,
+  LucideFileText,
+  LucideIcon,
+  LucideLayers,
+  LucideLayoutDashboard,
+  LucideLogOut,
+  LucideMenu,
+  LucideMic,
+  LucideUser,
+  LucideX,
+} from '@lucide/angular';
 import { AuthService } from '../../core/services/auth.service';
 
 interface NavItem {
   label: string;
   route: string;
-  icon: typeof LayoutDashboard;
+  icon: LucideIcon;
   badge?: string;
 }
 
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, LucideAngularModule],
+  imports: [
+    CommonModule,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    LucideDynamicIcon,
+    LucideLayoutDashboard,
+    LucideUser,
+    LucideLogOut,
+    LucideMenu,
+    LucideX,
+  ],
   template: `
     <div class="min-h-screen bg-[#F9FAFB] text-[#111827] flex">
       <!-- Mobile drawer backdrop -->
@@ -56,7 +68,7 @@ interface NavItem {
             (click)="mobileMenuOpen.set(false)"
             aria-label="Close navigation"
           >
-            <lucide-icon [img]="XIcon" [size]="16"></lucide-icon>
+            <svg lucideX [size]="16"></svg>
           </button>
         </div>
 
@@ -71,7 +83,7 @@ interface NavItem {
               (click)="mobileMenuOpen.set(false)"
               class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[13px] text-[#4B5563] hover:bg-[#F3F4F6] hover:text-[#111827] transition-colors"
             >
-              <lucide-icon [img]="LayoutDashboardIcon" [size]="16"></lucide-icon>
+              <svg lucideLayoutDashboard [size]="16"></svg>
               <span>Dashboard</span>
             </a>
           </div>
@@ -89,7 +101,7 @@ interface NavItem {
                   class="flex items-center justify-between px-2.5 py-1.5 rounded-md text-[13px] text-[#4B5563] hover:bg-[#F3F4F6] hover:text-[#111827] transition-colors"
                 >
                   <span class="flex items-center gap-2.5">
-                    <lucide-icon [img]="item.icon" [size]="16"></lucide-icon>
+                    <svg [lucideIcon]="item.icon" [size]="16"></svg>
                     <span>{{ item.label }}</span>
                   </span>
                   @if (item.badge) {
@@ -112,7 +124,7 @@ interface NavItem {
               (click)="mobileMenuOpen.set(false)"
               class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[13px] text-[#4B5563] hover:bg-[#F3F4F6] hover:text-[#111827] transition-colors"
             >
-              <lucide-icon [img]="UserIcon" [size]="16"></lucide-icon>
+              <svg lucideUser [size]="16"></svg>
               <span>Profile</span>
             </a>
           </div>
@@ -124,7 +136,7 @@ interface NavItem {
             (click)="onLogout()"
             class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[13px] text-[#4B5563] hover:bg-[#F3F4F6] hover:text-[#111827] transition-colors"
           >
-            <lucide-icon [img]="LogOutIcon" [size]="16"></lucide-icon>
+            <svg lucideLogOut [size]="16"></svg>
             <span>Sign out</span>
           </button>
         </div>
@@ -140,7 +152,7 @@ interface NavItem {
               (click)="mobileMenuOpen.set(true)"
               aria-label="Open navigation"
             >
-              <lucide-icon [img]="MenuIcon" [size]="16"></lucide-icon>
+              <svg lucideMenu [size]="16"></svg>
             </button>
             <span class="text-xs text-[#6B7280]">Career Intelligence Workspace</span>
           </div>
@@ -176,18 +188,13 @@ export class AppShellComponent {
   private readonly authService = inject(AuthService);
 
   protected readonly mobileMenuOpen = signal(false);
-  protected readonly LayoutDashboardIcon = LayoutDashboard;
-  protected readonly UserIcon = User;
-  protected readonly LogOutIcon = LogOut;
-  protected readonly MenuIcon = Menu;
-  protected readonly XIcon = X;
 
   protected readonly prepNav: NavItem[] = [
-    { label: 'Resume Analyzer', route: '/resume', icon: FileText, badge: 'P3' },
-    { label: 'Job Matching', route: '/jobs', icon: Briefcase, badge: 'P4' },
-    { label: 'Mock Interview', route: '/interview', icon: Mic, badge: 'P5' },
-    { label: 'Skill Gap', route: '/skills', icon: Layers, badge: 'P6' },
-    { label: 'DSA Practice', route: '/dsa', icon: Code2, badge: 'P6' },
+    { label: 'Resume Analyzer', route: '/resume', icon: LucideFileText, badge: 'P3' },
+    { label: 'Job Matching', route: '/jobs', icon: LucideBriefcase, badge: 'P4' },
+    { label: 'Mock Interview', route: '/interview', icon: LucideMic, badge: 'P5' },
+    { label: 'Skill Gap', route: '/skills', icon: LucideLayers, badge: 'P6' },
+    { label: 'DSA Practice', route: '/dsa', icon: LucideCodeXml, badge: 'P6' },
   ];
 
   protected readonly displayName = computed(() => {

@@ -1,7 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CheckCircle2, Database, LucideAngularModule, Server, UserCheck } from 'lucide-angular';
+import {
+  LucideCircleCheck,
+  LucideDatabase,
+  LucideServer,
+  LucideUserCheck,
+} from '@lucide/angular';
 import { HealthResponse } from '../../core/models/auth.models';
 import { AuthService } from '../../core/services/auth.service';
 import { HealthService } from '../../core/services/health.service';
@@ -9,7 +14,14 @@ import { HealthService } from '../../core/services/health.service';
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, LucideAngularModule],
+  imports: [
+    CommonModule,
+    RouterLink,
+    LucideCircleCheck,
+    LucideDatabase,
+    LucideServer,
+    LucideUserCheck,
+  ],
   template: `
     <div class="space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -34,7 +46,7 @@ import { HealthService } from '../../core/services/health.service';
         <div class="bg-white border border-[#E5E7EB] rounded-lg p-5">
           <div class="flex items-center justify-between text-xs text-[#6B7280] mb-2">
             <span>Student Account</span>
-            <lucide-icon [img]="UserCheckIcon" [size]="15" class="text-[#4F46E5]"></lucide-icon>
+            <svg lucideUserCheck [size]="15" class="text-[#4F46E5]"></svg>
           </div>
           <p class="text-base font-semibold text-[#111827] truncate">
             {{ user()?.profile?.full_name ?? user()?.email ?? 'Authenticated User' }}
@@ -50,7 +62,7 @@ import { HealthService } from '../../core/services/health.service';
         <div class="bg-white border border-[#E5E7EB] rounded-lg p-5">
           <div class="flex items-center justify-between text-xs text-[#6B7280] mb-2">
             <span>Target Role</span>
-            <lucide-icon [img]="CheckCircle2Icon" [size]="15" class="text-[#059669]"></lucide-icon>
+            <svg lucideCircleCheck [size]="15" class="text-[#059669]"></svg>
           </div>
           <p class="text-base font-semibold text-[#111827]">
             {{ user()?.profile?.target_role || 'Not configured yet' }}
@@ -66,7 +78,7 @@ import { HealthService } from '../../core/services/health.service';
         <div class="bg-white border border-[#E5E7EB] rounded-lg p-5">
           <div class="flex items-center justify-between text-xs text-[#6B7280] mb-2">
             <span>Backend & Database</span>
-            <lucide-icon [img]="DatabaseIcon" [size]="15" class="text-[#4B5563]"></lucide-icon>
+            <svg lucideDatabase [size]="15" class="text-[#4B5563]"></svg>
           </div>
           @if (healthLoading()) {
             <p class="text-sm text-[#6B7280]">Checking service health...</p>
@@ -96,7 +108,7 @@ import { HealthService } from '../../core/services/health.service';
       <div class="bg-white border border-[#E5E7EB] rounded-lg overflow-hidden">
         <div class="px-5 py-3.5 border-b border-[#E5E7EB] flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <lucide-icon [img]="ServerIcon" [size]="15" class="text-[#6B7280]"></lucide-icon>
+            <svg lucideServer [size]="15" class="text-[#6B7280]"></svg>
             <h2 class="text-sm font-semibold text-[#111827]">External Integration Modes</h2>
           </div>
           <span class="text-xs text-[#6B7280]">Reported live by GET /api/v1/health</span>
@@ -176,11 +188,6 @@ export class DashboardComponent implements OnInit {
   protected readonly health = signal<HealthResponse | null>(null);
   protected readonly healthLoading = signal(true);
   protected readonly healthError = signal<string | null>(null);
-
-  protected readonly UserCheckIcon = UserCheck;
-  protected readonly CheckCircle2Icon = CheckCircle2;
-  protected readonly DatabaseIcon = Database;
-  protected readonly ServerIcon = Server;
 
   protected readonly integrationRows = computed(() => {
     const h = this.health();
