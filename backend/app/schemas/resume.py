@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -24,4 +25,14 @@ class ResumeListResponse(BaseModel):
 
 class ResumeDeleteResponse(BaseModel):
     id: uuid.UUID
+    message: str
+
+
+class ResumeExtractionResponse(BaseModel):
+    """Extraction outcome metadata (never exposes internal storage paths or full text)."""
+
+    resume_id: uuid.UUID
+    extraction_status: Literal["extracted", "ocr_required", "empty"]
+    extracted_char_count: int
+    extracted_at: datetime | None = None
     message: str
