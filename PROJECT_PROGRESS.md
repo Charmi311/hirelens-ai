@@ -22,18 +22,19 @@
 - [x] Minimal Linear/Notion/Stripe-inspired UI design system & wireframes
 - [x] 12-week development roadmap & risk register
 
-## Phase 2 — Foundation (Current Phase)
+## Phase 2 — Foundation (Completed & Verified)
 - [x] Initialize local Git repository (`main` branch) and repository directory structure
 - [x] Configure `.gitignore`, `.env.example`, `LICENSE`, `README.md`, `PROJECT_PROGRESS.md`
 - [x] Configure `docker-compose.yml`, backend/frontend `Dockerfile`s, and `docker/nginx.conf`
 - [x] Set up FastAPI modular skeleton (`core`, `db`, `models`, `schemas`, `services`, `api/v1`)
-- [x] Implement SQLAlchemy schema (19 tables) + initial Alembic migration (`9f721e50d4e3_initial_schema.py`, offline PostgreSQL DDL verified)
-- [ ] Apply Alembic migration (`alembic upgrade head`) and verify auth against live local PostgreSQL 18 (awaiting local `.env` DB credentials)
-- [x] Implement Argon2 password hashing, JWT access + refresh rotation, and logout revocation
-- [x] Run backend Ruff checks and Pytest suite (11/11 tests passing via `aiosqlite` test harness)
-- [x] Set up Angular minimal workspace (`frontend/`, Tailwind CSS v4, Lucide icons, JWT auth interceptor, login/register, dashboard, profile)
-- [x] Run Angular Vitest unit tests (5/5 passing), production build (`ng build --configuration=production`), and `npm audit --omit=dev` (0 vulnerabilities, upgraded to `@lucide/angular` v1.91.0)
-- [ ] Apply Alembic migration (`alembic upgrade head`) and verify auth against live local PostgreSQL 18 (`hirelensdb` — awaiting non-placeholder password in `.env`)
+- [x] Implement SQLAlchemy schema (19 tables) + initial Alembic migration (`9f721e50d4e3_initial_schema.py`)
+- [x] Apply Alembic `upgrade head` against live PostgreSQL 18 (`hirelensdb`) and verify all 19 application tables + `alembic_version`
+- [x] Implement Argon2 password hashing, JWT access + refresh rotation, reuse detection, and logout revocation
+- [x] Verify end-to-end `/health`, `/register`, `/login`, `/me`, `/profile`, `/refresh`, and `/logout` directly against live PostgreSQL 18 (`hirelensdb`)
+- [x] Run backend Ruff checks and Pytest suite (11/11 tests passing)
+- [x] Set up Angular minimal workspace (`frontend/`, Tailwind CSS v4, `@lucide/angular`, JWT auth interceptor, login/register, dashboard, profile)
+- [x] Run Angular Vitest unit tests (5/5 passing), production build (`ng build --configuration=production`), and `npm audit --omit=dev` (0 vulnerabilities)
+- [x] Push verified foundation commits to GitHub remote (`https://github.com/Charmi311/hirelens-ai`)
 
 ## Phase 3 — AI Resume Analyzer
 - [ ] PDF/DOCX upload validation and text extraction (`PyMuPDF`, `python-docx`)
@@ -68,4 +69,4 @@
 ## Daily Log
 - **2026-12-12**: Completed Phase 1 architecture approval; initialized Git repository, project structure, `.gitignore`, `.env.example`, `docs/architecture.md`, `docs/database-design.md`, `README.md`, and Docker configurations.
 - **2026-12-12 (Backend & Frontend Foundation)**: Implemented FastAPI 19-table SQLAlchemy schema, initial Alembic migration, Argon2 + JWT refresh-rotation/revocation auth (`11/11` Pytest passing, Ruff clean). Installed Node.js LTS (`v26.15.0`) and built Angular minimal workspace with Tailwind CSS v4, Lucide icons, JWT refresh interceptor, login/register, dashboard, and profile (`5/5` Vitest unit tests passing, production build verified). Live PostgreSQL 18 migration awaits local `.env` / `postgres` credentials.
-- **2026-12-13**: Upgraded deprecated `lucide-angular` to `@lucide/angular` (`1.91.0`), verified `npm audit --omit=dev` (0 vulnerabilities), re-verified Angular tests (`5/5`) and production build (`420.85 kB`), and confirmed `.env` targets `hirelensdb` (still using placeholder password, so live PostgreSQL 18 authentication failed and awaits updating `.env` with the pgAdmin password).
+- **2026-12-13 (PostgreSQL 18 Verified)**: Configured local `.env` against PostgreSQL 18.4 (`hirelensdb`), executed `alembic upgrade head` (`9f721e50d4e3`), verified all 19 application tables + `alembic_version`, and passed end-to-end `/health`, `/register`, `/login`, `/me`, `/profile`, `/refresh` (rotation + reuse detection), and `/logout` (token revocation) directly against live PostgreSQL. Phase 2 Foundation is complete.
