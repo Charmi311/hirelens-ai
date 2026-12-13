@@ -37,8 +37,8 @@
 - [x] Push verified foundation commits to GitHub remote (`https://github.com/Charmi311/hirelens-ai`)
 
 ## Phase 3 — AI Resume Analyzer
-- [x] Milestone 1: Secure PDF/DOCX resume upload, hardened ZIP/XML/signature validation, isolated UUID storage, ownership checks, and rollback/cleanup (`feature/resume-upload-backend`)
-- [ ] Milestone 2: PDF/DOCX text extraction (`PyMuPDF`, `python-docx`)
+- [x] Milestone 1: Secure PDF/DOCX resume upload, hardened ZIP/XML/signature validation, isolated UUID storage, ownership checks, and rollback/cleanup (`feature/resume-upload-backend`, merged into `feature/ai-resume-analyzer`)
+- [x] Milestone 2: PDF/DOCX text extraction (`PyMuPDF` 1.28.2, `python-docx` 1.2.0) on `feature/resume-text-extraction` — verified with Ruff, Pytest (`24/24`), and live PostgreSQL 18 (`hirelensdb`)
 - [ ] Milestone 3: Canonical skill taxonomy + NLP skill extraction
 - [ ] Milestone 4: Explainable resume scoring rubric
 - [ ] Milestone 5: Centralized Gemini integration (`Live Mode` / `Demo Mode`) + analysis history
@@ -74,3 +74,4 @@
 - **2026-12-12 (Backend & Frontend Foundation)**: Implemented FastAPI 19-table SQLAlchemy schema, initial Alembic migration, Argon2 + JWT refresh-rotation/revocation auth (`11/11` Pytest passing, Ruff clean). Installed Node.js LTS (`v26.15.0`) and built Angular minimal workspace with Tailwind CSS v4, Lucide icons, JWT refresh interceptor, login/register, dashboard, and profile (`5/5` Vitest unit tests passing, production build verified). Live PostgreSQL 18 migration awaits local `.env` / `postgres` credentials.
 - **2026-12-13 (PostgreSQL 18 Verified)**: Configured local `.env` against PostgreSQL 18.4 (`hirelensdb`), executed `alembic upgrade head` (`9f721e50d4e3`), verified all 19 application tables + `alembic_version`, and passed end-to-end `/health`, `/register`, `/login`, `/me`, `/profile`, `/refresh` (rotation + reuse detection), and `/logout` (token revocation) directly against live PostgreSQL. Phase 2 Foundation is complete.
 - **2026-12-13 (Phase 3 Milestone 1)**: Created `feature/ai-resume-analyzer`, `feature/resume-upload-backend`, and `feature/resume-upload-frontend`. Implemented secure PDF/DOCX upload, hardened ZIP/XML/encryption/zip-bomb validation, path containment, DB/FS compensation cleanup, and user-scoped `/api/v1/resumes` endpoints. Verified with Ruff (`All checks passed!`), Pytest (`19/19`), and live PostgreSQL 18 upload/list/get/delete tests.
+- **2026-12-13 (Phase 3 Milestone 2)**: Implemented PDF (`PyMuPDF` 1.28.2) and DOCX (`python-docx` 1.2.0) text extraction on `feature/resume-text-extraction` (`POST /api/v1/resumes/{resume_id}/extract`), preserving paragraph/table order, deduplicating merged cells by `_tc` identity, detecting scanned PDFs (`ocr_required`) vs blank/vector PDFs (`empty`), and preserving existing valid `extracted_text`. Ruff passed, Pytest passed (`24/24`, 145 third-party deprecation warnings), and live PostgreSQL 18 (`hirelensdb`) verification passed.

@@ -1,5 +1,6 @@
 import logging
 import uuid
+from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import UploadFile, status
@@ -9,6 +10,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import AppError
 from app.models.resume import Resume
 from app.models.user import User
+from app.schemas.resume import ResumeExtractionResponse
+from app.services.parser_service import extract_resume_from_path
 from app.services.storage_service import (
     allocate_user_storage_path,
     compute_sha256,
@@ -104,3 +107,32 @@ async def delete_user_resume(
             resume_id,
         )
     return resume_id
+
+
+async def extract_resume_text(
+    db: AsyncSession,
+    user_id: uuid.UUID,
+    resume_id: uuid.UUID,
+) -> ResumeExtractionResponse:
+    """Extract readable text from an owner-verified stored resume and persist on success."""
+    resume = await get_user_resume(db, user_id, resume_id)
+    result = extract_resume_from_path(resume.storage_path)
+
+    extracted_at: datetime | None = None
+    if result.status == "extracted":
+        resume.extracted_text = result.text
+        try:
+            await db.commit()
+            await db.refresh(resume)
+        except Exception:
+            await db.rollback()
+            raise
+        extracted_at = datetime.now(UTC)
+
+    return ResumeExtractionResponse(
+        resume_id=resume.id,
+        extraction_status=result.status,
+        extracted_char_count=result.char_count,
+        extracted_at=extracted_at,
+        message=result.message,
+    )

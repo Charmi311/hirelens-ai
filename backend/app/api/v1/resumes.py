@@ -9,9 +9,15 @@ from app.core.exceptions import AppError
 from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.models.user import User
-from app.schemas.resume import ResumeDeleteResponse, ResumeListResponse, ResumeOut
+from app.schemas.resume import (
+    ResumeDeleteResponse,
+    ResumeExtractionResponse,
+    ResumeListResponse,
+    ResumeOut,
+)
 from app.services.resume_service import (
     delete_user_resume,
+    extract_resume_text,
     get_user_resume,
     list_user_resumes,
     upload_resume,
@@ -90,3 +96,14 @@ async def delete_resume_endpoint(
 ) -> ResumeDeleteResponse:
     deleted_id = await delete_user_resume(db=db, user_id=current_user.id, resume_id=resume_id)
     return ResumeDeleteResponse(id=deleted_id, message="Resume deleted successfully.")
+
+
+@router.post("/{resume_id}/extract", response_model=ResumeExtractionResponse)
+@limiter.limit("20/minute")
+async def extract_resume_endpoint(
+    request: Request,
+    resume_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> ResumeExtractionResponse:
+    return await extract_resume_text(db=db, user_id=current_user.id, resume_id=resume_id)
