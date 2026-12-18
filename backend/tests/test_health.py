@@ -25,6 +25,7 @@ def test_metadata_registers_all_expected_tables() -> None:
         "user_profiles",
         "resumes",
         "resume_analyses",
+        "resume_skills",
         "skills",
         "user_skills",
         "jobs",

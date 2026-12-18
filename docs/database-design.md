@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-HireLens AI uses **PostgreSQL** with **18 core domain tables** plus `refresh_tokens` for secure JWT refresh-token rotation and logout revocation. All tables use explicit primary keys, foreign key constraints, unique constraints, and B-tree/JSONB indexes.
+HireLens AI uses **PostgreSQL** with **19 core domain tables** (including `resume_skills` added in Phase 3 Milestone 3) plus `refresh_tokens` for secure JWT refresh-token rotation and logout revocation. All tables use explicit primary keys, foreign key constraints, unique constraints, and B-tree/JSONB indexes.
 
 ---
 
@@ -21,9 +21,11 @@ erDiagram
     USERS ||--o{ USER_PROGRESS : tracks
 
     RESUMES ||--o{ RESUME_ANALYSES : produces
+    RESUMES ||--o{ RESUME_SKILLS : extracts
     RESUMES ||--o{ JOB_MATCHES : evaluated_in
     RESUMES ||--o{ INTERVIEWS : context_for
 
+    SKILLS ||--o{ RESUME_SKILLS : identified_in
     SKILLS ||--o{ USER_SKILLS : mapped_to
     SKILLS ||--o{ JOB_REQUIREMENTS : required_by
     SKILLS ||--o{ LEARNING_RESOURCES : teaches
@@ -92,6 +94,16 @@ erDiagram
         varchar predicted_role
         varchar data_source
         timestamptz created_at
+    }
+    RESUME_SKILLS {
+        uuid id PK
+        uuid resume_id FK
+        int skill_id FK
+        float confidence_score
+        varchar match_method
+        jsonb matched_terms
+        varchar explanation
+        timestamptz extracted_at
     }
     SKILLS {
         int id PK
@@ -245,6 +257,7 @@ erDiagram
 | `refresh_tokens` | `UNIQUE(jti)`, index on `(user_id, revoked_at)`, `FK user_id -> users.id ON DELETE CASCADE`. |
 | `user_profiles` | `UNIQUE(user_id)` enforcing 1:1 with `users`. |
 | `resumes` | Index on `(user_id, uploaded_at DESC)`, `file_size_bytes > 0`. |
+| `resume_skills` | `UNIQUE(resume_id, skill_id)`, `0.0 <= confidence_score <= 1.0`, indexes on `resume_id` & `skill_id`. |
 | `skills` | `UNIQUE(name)`, `UNIQUE(normalized_name)` for deduplicated skill taxonomy. |
 | `user_skills` | `UNIQUE(user_id, skill_id)` preventing duplicate skill entries per user. |
 | `job_requirements` | `UNIQUE(job_id, skill_id)` preventing duplicate skill requirements per job. |

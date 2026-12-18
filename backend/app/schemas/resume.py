@@ -36,3 +36,36 @@ class ResumeExtractionResponse(BaseModel):
     extracted_char_count: int
     extracted_at: datetime | None = None
     message: str
+
+
+class ExtractedSkillOut(BaseModel):
+    """Normalized skill extracted from a resume with heuristic confidence metadata."""
+
+    skill_id: int
+    name: str
+    normalized_name: str
+    category: str
+    confidence_score: float
+    match_method: str
+    matched_terms: list[str]
+    explanation: str
+    extracted_at: datetime
+
+
+class ResumeSkillExtractionResponse(BaseModel):
+    """Response from POST /api/v1/resumes/{resume_id}/extract-skills."""
+
+    resume_id: uuid.UUID
+    total_skills: int
+    categories_summary: dict[str, int]
+    skills: list[ExtractedSkillOut]
+    extracted_at: datetime
+
+
+class ResumeSkillListResponse(BaseModel):
+    """Response from GET /api/v1/resumes/{resume_id}/skills."""
+
+    resume_id: uuid.UUID
+    total_skills: int
+    categories_summary: dict[str, int]
+    skills: list[ExtractedSkillOut]

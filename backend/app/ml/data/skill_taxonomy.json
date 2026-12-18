@@ -1,0 +1,503 @@
+[
+  {
+    "name": "Python",
+    "normalized_name": "python",
+    "category": "Programming Languages",
+    "aliases": ["python3", "python 3", "py"]
+  },
+  {
+    "name": "C++",
+    "normalized_name": "cpp",
+    "category": "Programming Languages",
+    "aliases": ["cpp", "c/c++"]
+  },
+  {
+    "name": "C",
+    "normalized_name": "c",
+    "category": "Programming Languages",
+    "aliases": ["c programming", "c language"],
+    "strict_terms": ["C"]
+  },
+  {
+    "name": "Java",
+    "normalized_name": "java",
+    "category": "Programming Languages",
+    "aliases": ["core java", "java 8", "java 11", "java 17", "java 21"]
+  },
+  {
+    "name": "JavaScript",
+    "normalized_name": "javascript",
+    "category": "Programming Languages",
+    "aliases": ["js", "ecmascript", "es6"]
+  },
+  {
+    "name": "TypeScript",
+    "normalized_name": "typescript",
+    "category": "Programming Languages",
+    "aliases": ["ts"]
+  },
+  {
+    "name": "Go",
+    "normalized_name": "go",
+    "category": "Programming Languages",
+    "aliases": ["golang", "go language"],
+    "strict_terms": ["Go"]
+  },
+  {
+    "name": "Rust",
+    "normalized_name": "rust",
+    "category": "Programming Languages",
+    "aliases": ["rustlang"]
+  },
+  {
+    "name": "R",
+    "normalized_name": "r",
+    "category": "Programming Languages",
+    "aliases": ["r programming", "rstudio", "r language"],
+    "strict_terms": ["R"]
+  },
+  {
+    "name": "SQL",
+    "normalized_name": "sql",
+    "category": "Programming Languages",
+    "aliases": ["structured query language", "t-sql", "pl/sql"]
+  },
+  {
+    "name": "Bash",
+    "normalized_name": "bash",
+    "category": "Programming Languages",
+    "aliases": ["shell scripting", "bash scripting", "zsh"]
+  },
+  {
+    "name": "Angular",
+    "normalized_name": "angular",
+    "category": "Frontend",
+    "aliases": ["angularjs", "angular 17", "angular 18", "angular 19"]
+  },
+  {
+    "name": "React",
+    "normalized_name": "react",
+    "category": "Frontend",
+    "aliases": ["reactjs", "react.js"]
+  },
+  {
+    "name": "Next.js",
+    "normalized_name": "nextjs",
+    "category": "Frontend",
+    "aliases": ["nextjs", "next js"]
+  },
+  {
+    "name": "Vue.js",
+    "normalized_name": "vuejs",
+    "category": "Frontend",
+    "aliases": ["vuejs", "vue"]
+  },
+  {
+    "name": "HTML",
+    "normalized_name": "html",
+    "category": "Frontend",
+    "aliases": ["html5"]
+  },
+  {
+    "name": "CSS",
+    "normalized_name": "css",
+    "category": "Frontend",
+    "aliases": ["css3"]
+  },
+  {
+    "name": "Tailwind CSS",
+    "normalized_name": "tailwindcss",
+    "category": "Frontend",
+    "aliases": ["tailwind", "tailwind css"]
+  },
+  {
+    "name": "RxJS",
+    "normalized_name": "rxjs",
+    "category": "Frontend",
+    "aliases": ["reactive extensions for javascript"]
+  },
+  {
+    "name": "FastAPI",
+    "normalized_name": "fastapi",
+    "category": "Backend",
+    "aliases": ["fast api"]
+  },
+  {
+    "name": "Django",
+    "normalized_name": "django",
+    "category": "Backend",
+    "aliases": ["django rest framework", "drf"]
+  },
+  {
+    "name": "Flask",
+    "normalized_name": "flask",
+    "category": "Backend",
+    "aliases": ["flask api"]
+  },
+  {
+    "name": "Node.js",
+    "normalized_name": "nodejs",
+    "category": "Backend",
+    "aliases": ["nodejs", "node js"]
+  },
+  {
+    "name": "Express.js",
+    "normalized_name": "expressjs",
+    "category": "Backend",
+    "aliases": ["expressjs", "express js"]
+  },
+  {
+    "name": "Spring Boot",
+    "normalized_name": "spring_boot",
+    "category": "Backend",
+    "aliases": ["springboot", "spring framework"]
+  },
+  {
+    "name": "REST API",
+    "normalized_name": "rest_api",
+    "category": "Backend",
+    "aliases": ["restful api", "rest apis", "restful apis", "restful services"]
+  },
+  {
+    "name": "GraphQL",
+    "normalized_name": "graphql",
+    "category": "Backend",
+    "aliases": ["graph ql"]
+  },
+  {
+    "name": "NumPy",
+    "normalized_name": "numpy",
+    "category": "Frameworks and Libraries",
+    "aliases": []
+  },
+  {
+    "name": "Pandas",
+    "normalized_name": "pandas",
+    "category": "Frameworks and Libraries",
+    "aliases": []
+  },
+  {
+    "name": "Pydantic",
+    "normalized_name": "pydantic",
+    "category": "Frameworks and Libraries",
+    "aliases": ["pydantic v2"]
+  },
+  {
+    "name": "SQLAlchemy",
+    "normalized_name": "sqlalchemy",
+    "category": "Frameworks and Libraries",
+    "aliases": []
+  },
+  {
+    "name": "LangChain",
+    "normalized_name": "langchain",
+    "category": "Frameworks and Libraries",
+    "aliases": []
+  },
+  {
+    "name": "Celery",
+    "normalized_name": "celery",
+    "category": "Frameworks and Libraries",
+    "aliases": []
+  },
+  {
+    "name": "PyMuPDF",
+    "normalized_name": "pymupdf",
+    "category": "Frameworks and Libraries",
+    "aliases": ["fitz"]
+  },
+  {
+    "name": "PostgreSQL",
+    "normalized_name": "postgresql",
+    "category": "Databases",
+    "aliases": ["postgres", "psql", "postgresql 16", "postgresql 18"]
+  },
+  {
+    "name": "MySQL",
+    "normalized_name": "mysql",
+    "category": "Databases",
+    "aliases": ["my sql"]
+  },
+  {
+    "name": "MongoDB",
+    "normalized_name": "mongodb",
+    "category": "Databases",
+    "aliases": ["mongo"]
+  },
+  {
+    "name": "Redis",
+    "normalized_name": "redis",
+    "category": "Databases",
+    "aliases": ["redis cache"]
+  },
+  {
+    "name": "SQLite",
+    "normalized_name": "sqlite",
+    "category": "Databases",
+    "aliases": ["sqlite3", "aiosqlite"]
+  },
+  {
+    "name": "FAISS",
+    "normalized_name": "faiss",
+    "category": "Databases",
+    "aliases": ["faiss-cpu"]
+  },
+  {
+    "name": "Chroma",
+    "normalized_name": "chroma",
+    "category": "Databases",
+    "aliases": ["chromadb"]
+  },
+  {
+    "name": "Machine Learning",
+    "normalized_name": "machine_learning",
+    "category": "AI and Machine Learning",
+    "aliases": ["ml", "supervised learning", "unsupervised learning"]
+  },
+  {
+    "name": "Deep Learning",
+    "normalized_name": "deep_learning",
+    "category": "AI and Machine Learning",
+    "aliases": ["neural networks", "cnn", "rnn", "lstm"]
+  },
+  {
+    "name": "PyTorch",
+    "normalized_name": "pytorch",
+    "category": "AI and Machine Learning",
+    "aliases": ["torch"]
+  },
+  {
+    "name": "TensorFlow",
+    "normalized_name": "tensorflow",
+    "category": "AI and Machine Learning",
+    "aliases": ["tf"]
+  },
+  {
+    "name": "Keras",
+    "normalized_name": "keras",
+    "category": "AI and Machine Learning",
+    "aliases": []
+  },
+  {
+    "name": "Scikit-learn",
+    "normalized_name": "scikit_learn",
+    "category": "AI and Machine Learning",
+    "aliases": ["sklearn", "scikit learn"]
+  },
+  {
+    "name": "Hugging Face Transformers",
+    "normalized_name": "huggingface_transformers",
+    "category": "AI and Machine Learning",
+    "aliases": ["hugging face", "huggingface", "transformers"]
+  },
+  {
+    "name": "Sentence Transformers",
+    "normalized_name": "sentence_transformers",
+    "category": "AI and Machine Learning",
+    "aliases": ["sentence-transformers", "sbert"]
+  },
+  {
+    "name": "NLP",
+    "normalized_name": "nlp",
+    "category": "AI and Machine Learning",
+    "aliases": ["natural language processing"]
+  },
+  {
+    "name": "RAG",
+    "normalized_name": "rag",
+    "category": "AI and Machine Learning",
+    "aliases": ["retrieval augmented generation", "retrieval-augmented generation"]
+  },
+  {
+    "name": "LLM",
+    "normalized_name": "llm",
+    "category": "AI and Machine Learning",
+    "aliases": ["large language models", "large language model", "llms"]
+  },
+  {
+    "name": "Computer Vision",
+    "normalized_name": "computer_vision",
+    "category": "AI and Machine Learning",
+    "aliases": ["opencv"]
+  },
+  {
+    "name": "Data Analysis",
+    "normalized_name": "data_analysis",
+    "category": "Data Science",
+    "aliases": ["exploratory data analysis", "eda", "data analytics"]
+  },
+  {
+    "name": "Data Visualization",
+    "normalized_name": "data_visualization",
+    "category": "Data Science",
+    "aliases": ["data vis"]
+  },
+  {
+    "name": "Feature Engineering",
+    "normalized_name": "feature_engineering",
+    "category": "Data Science",
+    "aliases": []
+  },
+  {
+    "name": "Statistics",
+    "normalized_name": "statistics",
+    "category": "Data Science",
+    "aliases": ["statistical modeling", "probability and statistics"]
+  },
+  {
+    "name": "Matplotlib",
+    "normalized_name": "matplotlib",
+    "category": "Data Science",
+    "aliases": []
+  },
+  {
+    "name": "Plotly",
+    "normalized_name": "plotly",
+    "category": "Data Science",
+    "aliases": []
+  },
+  {
+    "name": "Chart.js",
+    "normalized_name": "chartjs",
+    "category": "Data Science",
+    "aliases": ["chartjs"]
+  },
+  {
+    "name": "Power BI",
+    "normalized_name": "power_bi",
+    "category": "Data Science",
+    "aliases": ["powerbi"]
+  },
+  {
+    "name": "Docker",
+    "normalized_name": "docker",
+    "category": "Cloud and DevOps",
+    "aliases": ["docker compose", "dockerfile", "containerization"]
+  },
+  {
+    "name": "Kubernetes",
+    "normalized_name": "kubernetes",
+    "category": "Cloud and DevOps",
+    "aliases": ["k8s"]
+  },
+  {
+    "name": "AWS",
+    "normalized_name": "aws",
+    "category": "Cloud and DevOps",
+    "aliases": ["amazon web services"]
+  },
+  {
+    "name": "GCP",
+    "normalized_name": "gcp",
+    "category": "Cloud and DevOps",
+    "aliases": ["google cloud", "google cloud platform"]
+  },
+  {
+    "name": "Azure",
+    "normalized_name": "azure",
+    "category": "Cloud and DevOps",
+    "aliases": ["microsoft azure"]
+  },
+  {
+    "name": "GitHub Actions",
+    "normalized_name": "github_actions",
+    "category": "Cloud and DevOps",
+    "aliases": []
+  },
+  {
+    "name": "CI/CD",
+    "normalized_name": "ci_cd",
+    "category": "Cloud and DevOps",
+    "aliases": ["continuous integration", "continuous deployment", "cicd"]
+  },
+  {
+    "name": "Linux",
+    "normalized_name": "linux",
+    "category": "Cloud and DevOps",
+    "aliases": ["ubuntu", "unix"]
+  },
+  {
+    "name": "Nginx",
+    "normalized_name": "nginx",
+    "category": "Cloud and DevOps",
+    "aliases": []
+  },
+  {
+    "name": "Git",
+    "normalized_name": "git",
+    "category": "Developer Tools",
+    "aliases": ["git version control"]
+  },
+  {
+    "name": "GitHub",
+    "normalized_name": "github",
+    "category": "Developer Tools",
+    "aliases": []
+  },
+  {
+    "name": "Pytest",
+    "normalized_name": "pytest",
+    "category": "Developer Tools",
+    "aliases": ["pytest-asyncio"]
+  },
+  {
+    "name": "Ruff",
+    "normalized_name": "ruff",
+    "category": "Developer Tools",
+    "aliases": []
+  },
+  {
+    "name": "Alembic",
+    "normalized_name": "alembic",
+    "category": "Developer Tools",
+    "aliases": []
+  },
+  {
+    "name": "Postman",
+    "normalized_name": "postman",
+    "category": "Developer Tools",
+    "aliases": []
+  },
+  {
+    "name": "VS Code",
+    "normalized_name": "vs_code",
+    "category": "Developer Tools",
+    "aliases": ["visual studio code", "vscode"]
+  },
+  {
+    "name": "Data Structures and Algorithms",
+    "normalized_name": "dsa",
+    "category": "Core Computer Science",
+    "aliases": ["dsa", "data structures", "algorithms", "data structures & algorithms"]
+  },
+  {
+    "name": "Object-Oriented Programming",
+    "normalized_name": "oop",
+    "category": "Core Computer Science",
+    "aliases": ["oop", "oops", "object oriented programming"]
+  },
+  {
+    "name": "DBMS",
+    "normalized_name": "dbms",
+    "category": "Core Computer Science",
+    "aliases": ["database management systems", "database management system"]
+  },
+  {
+    "name": "Operating Systems",
+    "normalized_name": "operating_systems",
+    "category": "Core Computer Science",
+    "aliases": ["operating system"]
+  },
+  {
+    "name": "Computer Networks",
+    "normalized_name": "computer_networks",
+    "category": "Core Computer Science",
+    "aliases": ["computer networking", "tcp/ip"]
+  },
+  {
+    "name": "System Design",
+    "normalized_name": "system_design",
+    "category": "Core Computer Science",
+    "aliases": ["distributed systems", "low level design", "high level design"]
+  }
+]
