@@ -14,6 +14,8 @@ from app.schemas.resume import (
     ResumeExtractionResponse,
     ResumeListResponse,
     ResumeOut,
+    ResumeSkillExtractionResponse,
+    ResumeSkillListResponse,
 )
 from app.services.resume_service import (
     delete_user_resume,
@@ -22,6 +24,7 @@ from app.services.resume_service import (
     list_user_resumes,
     upload_resume,
 )
+from app.services.skill_service import extract_and_persist_resume_skills, get_resume_skills
 from app.services.storage_service import get_max_upload_bytes
 
 router = APIRouter(prefix="/resumes", tags=["Resumes"])
@@ -107,3 +110,29 @@ async def extract_resume_endpoint(
     db: AsyncSession = Depends(get_db),
 ) -> ResumeExtractionResponse:
     return await extract_resume_text(db=db, user_id=current_user.id, resume_id=resume_id)
+
+
+@router.post("/{resume_id}/extract-skills", response_model=ResumeSkillExtractionResponse)
+@limiter.limit("20/minute")
+async def extract_resume_skills_endpoint(
+    request: Request,
+    resume_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> ResumeSkillExtractionResponse:
+    return await extract_and_persist_resume_skills(
+        db=db,
+        user_id=current_user.id,
+        resume_id=resume_id,
+    )
+
+
+@router.get("/{resume_id}/skills", response_model=ResumeSkillListResponse)
+@limiter.limit("30/minute")
+async def get_resume_skills_endpoint(
+    request: Request,
+    resume_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> ResumeSkillListResponse:
+    return await get_resume_skills(db=db, user_id=current_user.id, resume_id=resume_id)

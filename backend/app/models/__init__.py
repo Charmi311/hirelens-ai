@@ -7,7 +7,7 @@ from app.models.learning import (
     LearningRoadmap,
     UserProgress,
 )
-from app.models.resume import Resume, ResumeAnalysis
+from app.models.resume import Resume, ResumeAnalysis, ResumeSkill
 from app.models.user import RefreshToken, User, UserProfile
 
 __all__ = [
@@ -25,6 +25,7 @@ __all__ = [
     "RefreshToken",
     "Resume",
     "ResumeAnalysis",
+    "ResumeSkill",
     "Skill",
     "User",
     "UserProfile",

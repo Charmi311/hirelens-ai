@@ -12,6 +12,7 @@ from app.models.resume import Resume
 from app.models.user import User
 from app.schemas.resume import ResumeExtractionResponse
 from app.services.parser_service import extract_resume_from_path
+from app.services.skill_service import reconcile_user_skills_from_resumes
 from app.services.storage_service import (
     allocate_user_storage_path,
     compute_sha256,
@@ -96,6 +97,8 @@ async def delete_user_resume(
 
     try:
         await db.delete(resume)
+        await db.flush()
+        await reconcile_user_skills_from_resumes(db, user_id)
         await db.commit()
     except Exception:
         await db.rollback()
