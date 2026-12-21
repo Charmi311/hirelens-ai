@@ -28,13 +28,10 @@ export const routes: Routes = [
       { path: 'profile', component: ProfileComponent },
       {
         path: 'resume',
-        component: ModulePlaceholderComponent,
-        data: {
-          title: 'AI Resume Analyzer',
-          phase: 'Phase 3',
-          description:
-            'PDF/DOCX parsing, NLP skill extraction, explainable scoring rubric, and Gemini critique.',
-        },
+        loadComponent: () =>
+          import('./features/resume/resume-analyzer.component').then(
+            (m) => m.ResumeAnalyzerComponent,
+          ),
       },
       {
         path: 'jobs',
