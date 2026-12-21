@@ -10,10 +10,12 @@ from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.models.user import User
 from app.schemas.resume import (
+    ResumeAnalysisListResponse,
     ResumeDeleteResponse,
     ResumeExtractionResponse,
     ResumeListResponse,
     ResumeOut,
+    ResumeScoreResponse,
     ResumeSkillExtractionResponse,
     ResumeSkillListResponse,
 )
@@ -23,6 +25,11 @@ from app.services.resume_service import (
     get_user_resume,
     list_user_resumes,
     upload_resume,
+)
+from app.services.scoring_service import (
+    get_latest_resume_analysis,
+    list_resume_analyses,
+    score_and_persist_resume,
 )
 from app.services.skill_service import extract_and_persist_resume_skills, get_resume_skills
 from app.services.storage_service import get_max_upload_bytes
@@ -136,3 +143,36 @@ async def get_resume_skills_endpoint(
     db: AsyncSession = Depends(get_db),
 ) -> ResumeSkillListResponse:
     return await get_resume_skills(db=db, user_id=current_user.id, resume_id=resume_id)
+
+
+@router.post("/{resume_id}/score", response_model=ResumeScoreResponse)
+@limiter.limit("20/minute")
+async def score_resume_endpoint(
+    request: Request,
+    resume_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> ResumeScoreResponse:
+    return await score_and_persist_resume(db=db, user_id=current_user.id, resume_id=resume_id)
+
+
+@router.get("/{resume_id}/analyses", response_model=ResumeAnalysisListResponse)
+@limiter.limit("30/minute")
+async def list_resume_analyses_endpoint(
+    request: Request,
+    resume_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> ResumeAnalysisListResponse:
+    return await list_resume_analyses(db=db, user_id=current_user.id, resume_id=resume_id)
+
+
+@router.get("/{resume_id}/analyses/latest", response_model=ResumeScoreResponse)
+@limiter.limit("30/minute")
+async def get_latest_resume_analysis_endpoint(
+    request: Request,
+    resume_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> ResumeScoreResponse:
+    return await get_latest_resume_analysis(db=db, user_id=current_user.id, resume_id=resume_id)

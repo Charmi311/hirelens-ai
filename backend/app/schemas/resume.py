@@ -69,3 +69,103 @@ class ResumeSkillListResponse(BaseModel):
     total_skills: int
     categories_summary: dict[str, int]
     skills: list[ExtractedSkillOut]
+
+
+class CriterionScoreOut(BaseModel):
+    """Deterministic score breakdown for a single rubric criterion."""
+
+    key: Literal[
+        "structure",
+        "skills",
+        "projects",
+        "experience",
+        "education",
+        "certifications",
+        "content_quality",
+    ]
+    label: str
+    score: float
+    max_score: float
+    percentage: float
+    status: Literal["strong", "developing", "needs_improvement"]
+    matched_signals: list[str]
+    missing_signals: list[str]
+    explanation: str
+
+
+class ScoringSuggestionOut(BaseModel):
+    """Rule-mapped improvement suggestion with exact recoverable points."""
+
+    rule_id: str
+    criterion_key: Literal[
+        "structure",
+        "skills",
+        "projects",
+        "experience",
+        "education",
+        "certifications",
+        "content_quality",
+    ]
+    priority: Literal["high", "medium", "low"]
+    potential_gain: float
+    message: str
+
+
+class ExtractedSectionsMetadataOut(BaseModel):
+    """Structural resume metadata (never includes raw text or filesystem paths)."""
+
+    detected_sections: list[str]
+    missing_sections: list[str]
+    word_count: int
+    bullet_count: int
+    action_verb_count: int
+    quantified_metric_count: int
+    has_email: bool
+    has_phone: bool
+    has_technical_links: bool
+    technical_link_types: list[str]
+
+
+class ResumeScoreResponse(BaseModel):
+    """Explainable deterministic rubric score persisted in ResumeAnalysis."""
+
+    analysis_id: uuid.UUID
+    resume_id: uuid.UUID
+    overall_score: float
+    max_score: float
+    score_band: Literal["strong", "developing", "needs_improvement"]
+    data_source: str
+    rubric_version: str
+    disclaimer: str
+    coverage_gaps_note: str
+    persisted_skill_count: int
+    criteria: list[CriterionScoreOut]
+    extracted_sections: ExtractedSectionsMetadataOut
+    strengths: list[str]
+    weaknesses: list[str]
+    missing_information: list[str]
+    heuristic_coverage_gaps: list[str]
+    suggestions: list[ScoringSuggestionOut]
+    created_at: datetime
+
+
+class ResumeAnalysisSummaryOut(BaseModel):
+    """Lightweight summary entry for analysis history listing."""
+
+    analysis_id: uuid.UUID
+    resume_id: uuid.UUID
+    overall_score: float
+    max_score: float
+    score_band: Literal["strong", "developing", "needs_improvement"]
+    data_source: str
+    rubric_version: str
+    persisted_skill_count: int
+    created_at: datetime
+
+
+class ResumeAnalysisListResponse(BaseModel):
+    """Response from GET /api/v1/resumes/{resume_id}/analyses."""
+
+    resume_id: uuid.UUID
+    items: list[ResumeAnalysisSummaryOut]
+    total: int
