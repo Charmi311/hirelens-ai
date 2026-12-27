@@ -53,7 +53,9 @@ describe('AuthService', () => {
     localStorage.clear();
   });
 
-  it('should persist tokens and user state on login', () => {
+  it('should persist tokens, user state, and reactive isAuthenticated on login', () => {
+    expect(service.isAuthenticated()).toBe(false);
+
     service.login({ email: 'student@dau.ac.in', password: 'Password@2026' }).subscribe((res) => {
       expect(res.access_token).toBe('access-123');
     });
@@ -64,12 +66,36 @@ describe('AuthService', () => {
 
     expect(service.getAccessToken()).toBe('access-123');
     expect(service.getRefreshToken()).toBe('refresh-456');
+    expect(service.isAuthenticated()).toBe(true);
     expect(service.user()?.email).toBe('student@dau.ac.in');
   });
 
-  it('should call backend logout and clear local session', () => {
-    localStorage.setItem('hirelens_access_token', 'access-123');
-    localStorage.setItem('hirelens_refresh_token', 'refresh-456');
+  it('should reactively update isAuthenticated to true on registration', () => {
+    expect(service.isAuthenticated()).toBe(false);
+
+    service
+      .register({
+        email: 'student@dau.ac.in',
+        password: 'Password@2026',
+        full_name: 'Charmi Kumbhani',
+      })
+      .subscribe((res) => {
+        expect(res.access_token).toBe('access-123');
+      });
+
+    const req = httpMock.expectOne(`${environment.apiUrl}/auth/register`);
+    expect(req.request.method).toBe('POST');
+    req.flush(mockTokenResponse);
+
+    expect(service.isAuthenticated()).toBe(true);
+    expect(service.getAccessToken()).toBe('access-123');
+    expect(service.user()?.email).toBe('student@dau.ac.in');
+  });
+
+  it('should call backend logout, clear local session, and flip isAuthenticated to false', () => {
+    service.login({ email: 'student@dau.ac.in', password: 'Password@2026' }).subscribe();
+    httpMock.expectOne(`${environment.apiUrl}/auth/login`).flush(mockTokenResponse);
+    expect(service.isAuthenticated()).toBe(true);
 
     service.logout().subscribe();
 
@@ -80,6 +106,7 @@ describe('AuthService', () => {
 
     expect(service.getAccessToken()).toBeNull();
     expect(service.getRefreshToken()).toBeNull();
+    expect(service.isAuthenticated()).toBe(false);
     expect(service.user()).toBeNull();
   });
 });

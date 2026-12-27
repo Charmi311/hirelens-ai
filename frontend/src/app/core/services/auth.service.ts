@@ -22,11 +22,12 @@ export class AuthService {
 
   private readonly _user = signal<UserOut | null>(null);
   private readonly _initialized = signal<boolean>(false);
+  private readonly _accessToken = signal<string | null>(localStorage.getItem(ACCESS_TOKEN_KEY));
   private refreshInFlight$: Observable<TokenPairResponse> | null = null;
 
   readonly user = this._user.asReadonly();
   readonly initialized = this._initialized.asReadonly();
-  readonly isAuthenticated = computed(() => Boolean(this.getAccessToken()));
+  readonly isAuthenticated = computed(() => Boolean(this._accessToken()));
 
   getAccessToken(): string | null {
     return localStorage.getItem(ACCESS_TOKEN_KEY);
@@ -125,12 +126,14 @@ export class AuthService {
   clearSession(): void {
     localStorage.removeItem(ACCESS_TOKEN_KEY);
     localStorage.removeItem(REFRESH_TOKEN_KEY);
+    this._accessToken.set(null);
     this._user.set(null);
   }
 
   private persistSession(response: TokenPairResponse): void {
     localStorage.setItem(ACCESS_TOKEN_KEY, response.access_token);
     localStorage.setItem(REFRESH_TOKEN_KEY, response.refresh_token);
+    this._accessToken.set(response.access_token);
     this._user.set(response.user);
     this._initialized.set(true);
   }
