@@ -126,6 +126,51 @@ class ExtractedSectionsMetadataOut(BaseModel):
     technical_link_types: list[str]
 
 
+class ProjectRewriteOut(BaseModel):
+    """Suggested phrasing improvement for an existing project in the resume."""
+
+    project_title: str
+    suggested_rewrite: str
+    rationale: str
+
+
+class WordingRecommendationOut(BaseModel):
+    """Actionable wording recommendation for a resume section or presentation aspect."""
+
+    area: str
+    recommendation: str
+
+
+class MissingSkillSuggestionOut(BaseModel):
+    """Resume-coverage suggestion for a missing skill or baseline category."""
+
+    skill_or_category: str
+    reason: str
+
+
+class ResumeAIFeedbackOut(BaseModel):
+    """Persisted AI feedback attached to a scored ResumeAnalysis snapshot."""
+
+    mode: Literal["live", "demo"]
+    provider: Literal["gemini", "deterministic_demo"]
+    model: str
+    notice: str
+    professional_summary: str
+    improvement_suggestions: list[str]
+    project_rewrites: list[ProjectRewriteOut]
+    wording_recommendations: list[WordingRecommendationOut]
+    missing_skill_suggestions: list[MissingSkillSuggestionOut]
+    disclaimer: str
+    generated_at: datetime
+
+
+class ResumeAIFeedbackResponse(ResumeAIFeedbackOut):
+    """Response from POST /api/v1/resumes/{resume_id}/ai-feedback."""
+
+    analysis_id: uuid.UUID
+    resume_id: uuid.UUID
+
+
 class ResumeScoreResponse(BaseModel):
     """Explainable deterministic rubric score persisted in ResumeAnalysis."""
 
@@ -146,6 +191,7 @@ class ResumeScoreResponse(BaseModel):
     missing_information: list[str]
     heuristic_coverage_gaps: list[str]
     suggestions: list[ScoringSuggestionOut]
+    ai_feedback: ResumeAIFeedbackOut | None = None
     created_at: datetime
 
 
@@ -160,6 +206,7 @@ class ResumeAnalysisSummaryOut(BaseModel):
     data_source: str
     rubric_version: str
     persisted_skill_count: int
+    ai_feedback_mode: Literal["live", "demo"] | None = None
     created_at: datetime
 
 

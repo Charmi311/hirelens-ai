@@ -15,6 +15,7 @@ from app.models.resume import Resume, ResumeAnalysis, ResumeSkill
 from app.schemas.resume import (
     CriterionScoreOut,
     ExtractedSectionsMetadataOut,
+    ResumeAIFeedbackOut,
     ResumeAnalysisListResponse,
     ResumeAnalysisSummaryOut,
     ResumeScoreResponse,
@@ -1167,6 +1168,16 @@ async def _get_owned_resume_with_skills(
     return resume
 
 
+def _extract_ai_feedback(breakdown: dict) -> ResumeAIFeedbackOut | None:
+    raw_ai = breakdown.get("ai_feedback")
+    if not isinstance(raw_ai, dict):
+        return None
+    try:
+        return ResumeAIFeedbackOut.model_validate(raw_ai)
+    except Exception:
+        return None
+
+
 def _analysis_to_score_response(analysis: ResumeAnalysis) -> ResumeScoreResponse:
     breakdown = analysis.score_breakdown or {}
     criteria = [CriterionScoreOut.model_validate(item) for item in breakdown.get("criteria", [])]
@@ -1195,6 +1206,7 @@ def _analysis_to_score_response(analysis: ResumeAnalysis) -> ResumeScoreResponse
         missing_information=list(breakdown.get("missing_information", [])),
         heuristic_coverage_gaps=list(analysis.missing_skills or []),
         suggestions=suggestions,
+        ai_feedback=_extract_ai_feedback(breakdown),
         created_at=analysis.created_at,
     )
 
@@ -1202,6 +1214,9 @@ def _analysis_to_score_response(analysis: ResumeAnalysis) -> ResumeScoreResponse
 def _analysis_to_summary(analysis: ResumeAnalysis) -> ResumeAnalysisSummaryOut:
     breakdown = analysis.score_breakdown or {}
     overall = round(min(100.0, max(0.0, float(analysis.overall_score))), 2)
+    raw_ai = breakdown.get("ai_feedback")
+    ai_mode = raw_ai.get("mode") if isinstance(raw_ai, dict) else None
+    valid_ai_mode = ai_mode if ai_mode in ("live", "demo") else None
     return ResumeAnalysisSummaryOut(
         analysis_id=analysis.id,
         resume_id=analysis.resume_id,
@@ -1211,6 +1226,7 @@ def _analysis_to_summary(analysis: ResumeAnalysis) -> ResumeAnalysisSummaryOut:
         data_source=analysis.data_source,
         rubric_version=str(breakdown.get("rubric_version", RUBRIC_VERSION)),
         persisted_skill_count=int(breakdown.get("persisted_skill_count", 0)),
+        ai_feedback_mode=valid_ai_mode,
         created_at=analysis.created_at,
     )
 
@@ -1221,6 +1237,20 @@ async def score_and_persist_resume(
     resume_id: uuid.UUID,
 ) -> ResumeScoreResponse:
     """Compute a deterministic rubric score from extracted text + persisted skills and save."""
+    # Acquire parent Resume row lock first in consistent parent -> child order so concurrent
+    # scoring and AI-feedback persistence serialize cleanly on the same Resume row.
+    locked_resume_id = await db.scalar(
+        select(Resume.id)
+        .where(Resume.id == resume_id, Resume.user_id == user_id)
+        .with_for_update()
+    )
+    if locked_resume_id is None:
+        raise AppError(
+            message="Resume not found.",
+            status_code=status.HTTP_404_NOT_FOUND,
+            code="resume_not_found",
+        )
+
     resume = await _get_owned_resume_with_skills(db, user_id, resume_id)
     if not resume.extracted_text or not resume.extracted_text.strip():
         raise AppError(
@@ -1300,7 +1330,7 @@ async def list_resume_analyses(
     stmt = (
         select(ResumeAnalysis)
         .where(ResumeAnalysis.resume_id == resume_id)
-        .order_by(ResumeAnalysis.created_at.desc())
+        .order_by(ResumeAnalysis.created_at.desc(), ResumeAnalysis.id.desc())
     )
     rows = list((await db.scalars(stmt)).all())
     return ResumeAnalysisListResponse(
@@ -1329,7 +1359,7 @@ async def get_latest_resume_analysis(
     stmt = (
         select(ResumeAnalysis)
         .where(ResumeAnalysis.resume_id == resume_id)
-        .order_by(ResumeAnalysis.created_at.desc())
+        .order_by(ResumeAnalysis.created_at.desc(), ResumeAnalysis.id.desc())
         .limit(1)
     )
     analysis = await db.scalar(stmt)
