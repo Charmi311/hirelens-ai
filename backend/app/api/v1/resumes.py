@@ -10,6 +10,7 @@ from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.models.user import User
 from app.schemas.resume import (
+    ResumeAIFeedbackResponse,
     ResumeAnalysisListResponse,
     ResumeDeleteResponse,
     ResumeExtractionResponse,
@@ -19,6 +20,7 @@ from app.schemas.resume import (
     ResumeSkillExtractionResponse,
     ResumeSkillListResponse,
 )
+from app.services.ai_feedback_service import generate_and_persist_ai_feedback
 from app.services.resume_service import (
     delete_user_resume,
     extract_resume_text,
@@ -176,3 +178,18 @@ async def get_latest_resume_analysis_endpoint(
     db: AsyncSession = Depends(get_db),
 ) -> ResumeScoreResponse:
     return await get_latest_resume_analysis(db=db, user_id=current_user.id, resume_id=resume_id)
+
+
+@router.post("/{resume_id}/ai-feedback", response_model=ResumeAIFeedbackResponse)
+@limiter.limit("10/minute")
+async def generate_resume_ai_feedback_endpoint(
+    request: Request,
+    resume_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> ResumeAIFeedbackResponse:
+    return await generate_and_persist_ai_feedback(
+        db=db,
+        user_id=current_user.id,
+        resume_id=resume_id,
+    )

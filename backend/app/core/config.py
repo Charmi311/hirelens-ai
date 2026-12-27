@@ -50,7 +50,7 @@ class Settings(BaseSettings):
     # External Integrations
     EXTERNAL_MODE: Literal["auto", "live", "demo"] = "auto"
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-2.5-flash"
+    GEMINI_MODEL: str = "gemini-helium"
     ADZUNA_APP_ID: str = ""
     ADZUNA_APP_KEY: str = ""
     ADZUNA_COUNTRY: str = "in"
